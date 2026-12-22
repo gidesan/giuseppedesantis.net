@@ -42,6 +42,15 @@ overrides:
   # CVE fix: quadratic selector parsing (GHSA-67xj-gfww-g738).
   # Transitive-only via eslint-plugin-astro.
   'postcss-selector-parser@7': '>=7.1.8 <8'
+  # CVE fix: css-what selector injection and stack overflows
+  # (GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff, GHSA-2xp8-p559-r942) and domutils
+  # quadratic traversal and stack overflows (GHSA-42h4-gpjh-8xhf,
+  # GHSA-67qx-9g9r-35qr, GHSA-5pwf-qwq7-cwxj, GHSA-f3vc-4w2g-4762,
+  # GHSA-pvqx-4ghw-x6gp, GHSA-qx47-vpjg-465w). Transitive-only via svgo, which
+  # has no release on css-select 7 yet: remove these once it does.
+  'css-select@6': '>=7.0.0 <8'
+  'css-what@7 || 8': '>=8.1.0 <9'
+  'domutils@4': '>=4.1.0 <5'
   # extract-zip has no patched release upstream; @puppeteer/browsers 3.x
   # dropped it entirely (replaced with modern-tar). Safe here because
   # puppeteer-core's connect() path (the only one lighthouse/lhci uses —
