@@ -16,7 +16,32 @@ overrides:
   basic-ftp: ^6.2.1
   body-parser@1: ^1.20.9
   chromium-bidi>zod: ^4.6.6
-  minimatch@10: ^11.0.1
+  # CVE fix: quadratic compile time, escape() mismatch, pattern cache growth
+  # (GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75,
+  # GHSA-3924-r96c-gp9w).
+  # Transitive-only via eslint and typescript-eslint.
+  'minimatch@10 || 11': '>=11.0.10 <12'
+  # CVE fix: command/argument injection on Windows (GHSA-ghv9-86vm-4v8m,
+  # GHSA-w3gc-668g-rf8f, GHSA-m6qr-m48x-3xhh). Transitive-only via eslint.
+  'cross-spawn@7': '>=7.1.1 <8'
+  # CVE fix: memory exhaustion via automatic pongs (GHSA-37g9-w4hg-h9qr).
+  # Transitive-only via lighthouse (7.x) and puppeteer-core (8.x).
+  'ws@7': '>=7.5.14 <8'
+  'ws@8': '>=8.23.0 <9'
+  # CVE fix: ReDoS in range parsing (GHSA-rfgr-cjwv-66j6). Transitive-only via
+  # lighthouse (5.x), make-dir (6.x), typescript-eslint, sharp and others (7.x).
+  'semver@5': '>=5.7.3 <6'
+  'semver@6': '>=6.3.2 <7'
+  'semver@7': '>=7.8.6 <8'
+  # CVE fix: input sourcemap sourcesContent leak (GHSA-6jpm-p5cq-9q44).
+  # Transitive-only via html-minifier-next and vite.
+  'terser@5': '>=5.51.3 <6'
+  # CVE fix: DoS via surrogate pairing (GHSA-wp8c-jm64-5g84).
+  # Transitive-only via eslint-plugin-astro.
+  'parse5@8': '>=8.1.1 <9'
+  # CVE fix: quadratic selector parsing (GHSA-67xj-gfww-g738).
+  # Transitive-only via eslint-plugin-astro.
+  'postcss-selector-parser@7': '>=7.1.8 <8'
   # extract-zip has no patched release upstream; @puppeteer/browsers 3.x
   # dropped it entirely (replaced with modern-tar). Safe here because
   # puppeteer-core's connect() path (the only one lighthouse/lhci uses —
